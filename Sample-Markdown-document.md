@@ -22,7 +22,7 @@ _This is italic text._
 >>>Does it work on a 3rd level?
 >>>>I wonder how many levels I can go?
 >>>>>This is level 5
->>>>>>This is level 6
+>>>>>>This is level 6.  I doubt very seriously that we'll ever need 6 levels. 
 >>>>>>> 
 
 ***
