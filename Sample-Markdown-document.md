@@ -4,9 +4,9 @@
 This is where the actual text begins.   
 **This is emphasis (bold) text. **  
 _This is italic text._  
-`This is code.  
-It is a very short block of code.  
-This is because it is just an example of what code looks like.`  
+    `This is code.  
+    It is a very short block of code.  
+    This is because it is just an example of what code looks like.`  
 * Here is a bulleted list (unordered list).   
 * Bullet item 2
 * Bullet item 3
