@@ -18,7 +18,7 @@ This is because it is just an example of what code looks like.`
 > Here is a block quote.  This is usually a lengthy quote set off by indentation instead of quotation marks.
 
 ***
-Above is a horizontal line.  I'm not sure what this is used for but here it is.  
+Above is a horizontal line.    
 Above is a line break.  
 This is an inline link:  [GitHub](https://github.com/)  
 This is a reference link: [[my internal link is not working|https: napari/napari/issues/5098]]  
