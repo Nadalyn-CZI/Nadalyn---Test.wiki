@@ -4,9 +4,9 @@
 This is where the actual text begins.   
 **This is emphasis (bold) text. **  
 _This is italic text._  
-    `This is code.  
-    It is a very short block of code.  
-    This is because it is just an example of what code looks like.`  
+    `This is code.`  
+    `It is a very short block of code.`  
+    `This is because it is just an example of what code looks like.`  
 * Here is a bulleted list (unordered list).   
 * Bullet item 2
 * Bullet item 3
@@ -15,7 +15,15 @@ _This is italic text._
 2. Item 2
 3. Item 3
 4. Item 4 
-> Here is a block quote.  This is usually a lengthy quote set off by indentation instead of quotation marks.
+> Here is a block quote.  This is usually a lengthy quote set off by indentation instead of quotation marks.  
+> This is more of the block quote, just to see how it works.  
+>> What if we want a block quote within a block quote?  
+>> That was easy, just use 2 >, like this >>.  
+>>>Does it work on a 3rd level?
+>>>>I wonder how many levels I can go?
+>>>>>This is level 5
+>>>>>>This is level 6
+>>>>>>> 
 
 ***
 Above is a horizontal line.    
