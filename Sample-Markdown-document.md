@@ -21,7 +21,7 @@ This is because it is just an example of what code looks like.`
 Above is a horizontal line.  I'm not sure what this is used for but here it is.  
 Above is a line break.  
 This is an inline link:  [GitHub](https://github.com/)  
-This is a reference link: [[my internal link|https: napari/napari/issues/5098]]  
+This is a reference link: [[my internal link is not working|https: napari/napari/issues/5098]]  
 This is an image:![My Unicorn](https://github.com/unicorn.png)
 
 
