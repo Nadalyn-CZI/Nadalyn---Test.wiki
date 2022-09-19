@@ -16,18 +16,18 @@ _This is italic text._
 3. Item 3
 4. Item 4 
 > Here is a block quote.  This is usually a lengthy quote set off by indentation instead of quotation marks.  
-> This is more of the block quote, just to see how it works.  
+> This is more of the block quote to see how it works.  
 >> What if we want a block quote within a block quote?  
->> That was easy, just use 2 >, like this >>.  
+>> That was easy; just use two>, like this >>.  
 >>>Does it work on a 3rd level?
 >>>>I wonder how many levels I can go?
 >>>>>This is level 5
->>>>>>This is level 6.  I doubt very seriously that we'll ever need 6 levels. 
+>>>>>>This is level 6. I doubt very seriously that we'll ever need six levels. 
 >>>>>>> 
 
 ***
-Above is a horizontal line.    
-Above is a line break.  
+To create a horizontal line (shown above) use three *s.   
+To create a line break, follow the text with **two** spaces and a return (enter key).  
 This is an inline link:  [GitHub](https://github.com/)  
 This is a reference link: [[my internal link is not working|https: napari/napari/issues/5098]]  
 >
