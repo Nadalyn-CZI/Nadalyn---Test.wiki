@@ -11,9 +11,9 @@ Here is a simple function, `get_grade_from_mark`. It takes a mark (score) from z
 
 `def get_grade_from_mark(mark):`  
 >        `if mark > 50`  
-            `return “Pass”`  
-        `else: `  
-            `return “Fail”`  
+>>            `return “Pass”`  
+>        `else: `  
+>>            `return “Fail”`  
 
 
 ``get_grade_from_mark`` can be tested by writing two test functions. 
@@ -22,22 +22,22 @@ Here is a simple function, `get_grade_from_mark`. It takes a mark (score) from z
 When the mark is > 50, call `get_grade_from_mark` and assert that the grade is what we expect (either Pass or Fail). When testing the passing case, test that the grade is Pass. If it's not Pass, the best practice is to write a helpful error message like, `“Expected {mark} to pass but result was {grade}.”` 
 
 `def test_get_grade_pass(mark):`  
-        `grade = get_grade_from_mark(mark):`  
-        `assert grade == “Pass”, f”Expected {mark} to pass, but result was{grade}”`  
+>        `grade = get_grade_from_mark(mark):`  
+>        `assert grade == “Pass”, f”Expected {mark} to pass, but result was{grade}”`  
 
 ## Test for Fail
 Test the same thing for Fail to test all options. Everything is almost the same, so copy and paste and change a few words to create the second test. 
 
 `def test_get_grade_fail(mark):`  
-       `grade = get_grade_from_mark(mark):`  
-       `assert grade == “Fail”, f”Expected {mark} to fail, but result was{grade}”`  
+>       `grade = get_grade_from_mark(mark):`  
+>       `assert grade == “Fail”, f”Expected {mark} to fail, but result was{grade}”`  
 
 If we expect 65 to pass and 43 to fail and we get to this point, no exception has been raised. Print “All passing.”
 
 `if name == “_main_”;`  
-        `test_get_grade_pass(65)`
-        `test_get_grade_fail(43)`  
-        `print(“All passing.”)`
+>        `test_get_grade_pass(65)`  
+>        `test_get_grade_fail(43)`  
+>        `print(“All passing.”)`  
 
 In the same directory, we run `example_func.py` on the command line. 
 
@@ -47,17 +47,17 @@ In the same directory, we run `example_func.py` on the command line.
 That all passes. If a mark of 70 is expected to fail, the test will look like this: 
 
 `if name == “_main_”;`  
-        `test_get_grade_pass(65)`  
-        `test_get_grade_fail(70)`  
-        `print(“All passing.”)`
+>       `test_get_grade_pass(65)`  
+>        `test_get_grade_fail(70)`  
+>        `print(“All passing.”)`  
 
 If we assert that 70 fails, the assertion error, “Expected something to fail, but the result was pass.” would be thrown, which is correct. It would look like this:
 
 `(plugin-quality) ddoncilapop@czimacos3399 workshop % python example_func.py`  
 `Traceback (most recent call last):`  
-   `File “/Users/ddoncilapop/CZI/plugin-workshop/plugin-quality/workshop/example_func.py” line 20, in <module> test_get_grade_fail(70)`  
-   `File “/Users/ddoncilapop/CZI/plugin-workshop/plugin-quality/workshop/example_func.py” line 16, in <module> test_get_grade_fail`  
-   `Assert grade == “Fail”, f”Expected {mark} to fail, but result was {grade}”`  
+>   `File “/Users/ddoncilapop/CZI/plugin-workshop/plugin-quality/workshop/example_func.py” line 20, in <module> test_get_grade_fail(70)`  
+>   `File “/Users/ddoncilapop/CZI/plugin-workshop/plugin-quality/workshop/example_func.py” line 16, in <module> test_get_grade_fail`  
+>   `Assert grade == “Fail”, f”Expected {mark} to fail, but result was {grade}”`  
 `AssertionError: Expected 70 to fail, but result was Pass. `  
 
 Note that when the assertion fails, traceback occurs. 
