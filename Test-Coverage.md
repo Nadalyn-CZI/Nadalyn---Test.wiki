@@ -4,6 +4,8 @@ How do we know when we have tested everything completely?
 
 This is where coverage comes in. We will use pytest-cov to find out what the coverage is. Use `pip install pytest-cov` to install it. This feature provides coverage data for pytest. Coverage is the lines of code that were executed when the tests were run. If there are lines of code that didn’t run at all, they represent a potential threat. They could be a bitcoin miner or some other bad actor. Coverage gives you an idea of other tests that are needed. 
 
+## pytest --cov
+
 To run tests with coverage, run `pytest` and add `--cov` pointing to the module you're covering. There is also an option to generate an html report. 
 
 `(plugin-quality) ddoncilapop@CZIMACOS3399 plugin-tests % `  
@@ -24,6 +26,7 @@ Note that the “.” is part of the command.
  
 `=========================== 2 passed in 6.72s ==========================`  
 
+## Coverage HTML 
 This runs the tests, gets the coverage, and then writes the Coverage HTML report to the htmlcov directory.  If we drag the `index.html` file from the list of files in the left panel (to the left of line 32) into a browser, it opens the coverage report as shown below: 
 
 `![htmlcov directory](https://docs.google.com/document/d/1So-4WYSjh5ODi9wmgpu9VgpDXTw09_IcsO02YUnanZM/view)`
