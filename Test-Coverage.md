@@ -6,26 +6,25 @@ This is where coverage comes in. We will use pytest-cov to find out what the cov
 
 To run tests with coverage, run `pytest` and add `--cov` pointing to the module you're covering. There is also an option to generate an html report. 
 
-``(plugin-quality) ddoncilapop@CZIMACOS3399 plugin-tests % ``
-``pytest --cov=plugin_tests --cov-report=html .``
-``Note that the “.” is part of the command.``
-``=========================== test session starts ==========================``
-``platform darwin -- Python 3.9.7, pytest-6.2.5, py-1.11.0, pluggy-1.0.0``
-``PyQt 5.15.6 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2``
-``rootdir: qt-4.0.2, napari-plugin-engine-0.2.0, napari-0.4.13, cov-3.0.0``
-``collected 2 items``
- 
-`src/plugin_tests/_tests/test-reader.py ..                           [100%]`
- 
-`--------- coverage: platform darwin, python 3.0.7-final-0 --------`
-`Coverage HTML written to dir htmlcov`
- 
-`=========================== 2 passed in 6.72s ==========================`
+`(plugin-quality) ddoncilapop@CZIMACOS3399 plugin-tests % `  
+`pytest --cov=plugin_tests --cov-report=html .`  
 
-This runs the tests, gets the coverage, and then writes the Coverage HTML report to the htmlcov directory.
+Note that the “.” is part of the command.  
 
-There is a large folder (`htmlcov`) in the directory where the tests were run (`plugin_tests`). 
-If we drag the `index.html` file from the list of files in the left panel (to the left of line 32) into a browser, it opens the coverage report as shown below: 
+`=========================== test session starts ==========================`  
+`platform darwin -- Python 3.9.7, pytest-6.2.5, py-1.11.0, pluggy-1.0.0`  
+`PyQt 5.15.6 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2`  
+`rootdir: qt-4.0.2, napari-plugin-engine-0.2.0, napari-0.4.13, cov-3.0.0`  
+`collected 2 items`  
+ 
+`src/plugin_tests/_tests/test-reader.py ..                           [100%]`  
+ 
+`--------- coverage: platform darwin, python 3.0.7-final-0 --------`  
+`Coverage HTML written to dir htmlcov`  
+ 
+`=========================== 2 passed in 6.72s ==========================`  
+
+This runs the tests, gets the coverage, and then writes the Coverage HTML report to the htmlcov directory.  If we drag the `index.html` file from the list of files in the left panel (to the left of line 32) into a browser, it opens the coverage report as shown below: 
 
 `![htmlcov directory](https://docs.google.com/document/d/1So-4WYSjh5ODi9wmgpu9VgpDXTw09_IcsO02YUnanZM/view)`
 
@@ -54,3 +53,5 @@ There could be other, more complicated cases that we have not tested, but at the
 If you are not impressed with the html report, or it's cumbersome, print the coverage to the terminal with `--cov-report=term-missing`. This command is on the [slides](https://docs.google.com/presentation/d/1vD1_jhK6Xjqltmlp5Q2auXkgkvQTrr2d77_a9TqD6yk/edit#slide=id.g10c4a0816be_0_24). That will print the exact lines of code you haven’t tested.
 
 We've got 100% coverage in the reader, no lines missed. In the widget, we missed most (77 of 106) lines. Testing widgets is covered in another article.
+
+`![2 images here](2 images here)`
