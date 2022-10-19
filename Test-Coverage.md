@@ -1,14 +1,17 @@
 # Test Coverage
-([January 2022 testing workshop video:](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view) go to minute 28:26)
-How do we know when we have tested all our code completely? 
+([January 2022 testing workshop video:](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view) go to minute 28:26)  
+  
+How do we know when we have tested everything? 
 
-This is where coverage comes in. Coverage is the lines of code that were executed when the tests were run. pytest-cov gives us this information. Use `pip install pytest-cov` to install it. This feature provides coverage data for pytest.  If there are lines of code that didn’t run at all, they represent a potential threat. They could be a bitcoin miner or some other bad actor. Coverage gives you an idea of other tests that are needed. 
+This is where coverage comes in. `pytest-cov` can find out what the coverage of our tests is. Install using 
+`pip install pytest-cov`. This feature provides coverage data for pytest. Coverage is the lines of code that were executed when the tests were run. If there are lines of code that didn’t run at all, they represent a code path we didn’t test, which could hold potential bugs. Coverage gives you an idea of other tests that are needed. 
+
 
 ## pytest --cov
 
-To run tests with coverage, run `pytest` and add `--cov` pointing to the module you're covering. There is also an option to generate an html report. 
+To run tests with coverage, run `pytest` and add `--cov` pointing to the module you're covering. There is also an option to generate an html report, which we do in this case. 
 
-    (plugin-quality) ddoncilapop@CZIMACOS3399 plugin-tests %   
+    (napari-env) user@directory % 
     pytest --cov=plugin_tests --cov-report=html .  
 
 Note that the “.” is part of the command.  
@@ -26,12 +29,15 @@ Note that the “.” is part of the command.
  
     =========================== 2 passed in 6.72s ==========================  
 
-## Coverage HTML 
-This runs the tests, gets the coverage, and then writes the Coverage HTML report to the htmlcov directory.  If we drag the `index.html` file from the list of files in the left panel (to the left of line 32) into a browser, it opens the coverage report as shown below: 
+This command runs the tests, gets the coverage, and then writes the Coverage HTML report to the htmlcov directory.
+
+There is a large folder (`htmlcov`) in the directory where the tests were run (`plugin_tests`). 
+
+If we drag the `index.html` file from the list of files in the left panel (to the left of line 32) into a browser, it opens the coverage report as shown below: 
 
 `![htmlcov directory](https://docs.google.com/document/d/1So-4WYSjh5ODi9wmgpu9VgpDXTw09_IcsO02YUnanZM/view)`
 
-We have 100% coverage of `test_widget.py` (the fourth line up from Total) because we didn't write a widget. There were no lines in test_widget.py, so 100% of them were executed.  
+We technically have 100% coverage of `test_widget.py` (the fourth line up from Total) because we didn't write a widget. Since there were zero lines of code in the widget, zero were missed, so we had 100% coverage.  
 
 `![Coverage Report](Coverage Report)`
 
@@ -39,7 +45,7 @@ We are interested in `_reader.py`. The file containing the reader code has 86% c
 
 `![Lines not run highlighted in red](Lines not run highlighted in red)`
 
-We never provided a list of paths and we never ran code that provided a list of paths. We don't know what will happen in that case. We also never ran code that doesn't return a reader. We never tested the failed cases. We add those tests. The first one is `test_get_reader_pass`. We'll call it with a file that doesn't end in `.npy` and assert that reader returned `None`. Then we'll create a second test to call it with a list of paths.
+Because we never provided a list of paths and we never ran code that provided a list of paths, we don't know what will happen in that case. We also never ran code that doesn't return a reader. In other words, we never tested the failed cases. We add those tests. The first one is `test_get_reader_pass`. We'll call it with a file that doesn't end in `.npy` and assert that reader returned `None`. Then we'll create a second test to call it with a list of paths.
 
 Using the `write_im_to_file` fixture again, we can write two files, call `napari_get_reader` with two paths (line 36) and assert that it still returns a callable (line 43).
 
@@ -48,6 +54,7 @@ Using the `write_im_to_file` fixture again, we can write two files, call `napari
 If we re-run pytest-cov, the coverage report re-runs. Coverage should improve. All tests are passed. 
 
 The coverage report goes to the same folder, `htmlcov`, so we should be able to refresh the page without dragging it back in. We've got 100% coverage of `_reader.py` now. See below.
+<img width="36" alt="E01TZH0GNGK-U03C93MSCJC-1ab56dfaed2c-72" src="https://user-images.githubusercontent.com/113559244/196815131-a19e5249-e429-403c-bec7-1395de02af48.png">
 
 `![second coverage report](second coverage report)`  
 
