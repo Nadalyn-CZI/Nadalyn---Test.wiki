@@ -8,7 +8,12 @@ Article 2: [Pytest testing framework](https://docs.google.com/document/d/15dB8m-
 Article 3: [Napari Plugins](https://docs.google.com/document/d/17Grb0Mqjk7u-rh_sgSziYWQ5tFb7u5sd1NcC83kdBWs/edit#heading=h.k10nvwu5lc0d)  
 Article 4: This article  
 Article 5: Testing widgets  
-  
+ 
+This article will be more valuable if you are familiar with the following concepts: 
+Python programming language
+Napari software
+
+## Coverage
 How do we know when we have tested everything? 
 
 This is where coverage comes in. `pytest-cov` can find out what the coverage of our tests is. Install using 
@@ -62,7 +67,6 @@ Using the `write_im_to_file` fixture again, we can write two files, call `napari
 If we re-run pytest-cov, the coverage report re-runs. Coverage should improve. All tests are passed. 
 
 The coverage report goes to the same folder, `htmlcov`, so we should be able to refresh the page without dragging it back in. We've got 100% coverage of `_reader.py` now. See below.
-<img width="36" alt="E01TZH0GNGK-U03C93MSCJC-1ab56dfaed2c-72" src="https://user-images.githubusercontent.com/113559244/196815131-a19e5249-e429-403c-bec7-1395de02af48.png">
 
 `![second coverage report](second coverage report)`  
 
