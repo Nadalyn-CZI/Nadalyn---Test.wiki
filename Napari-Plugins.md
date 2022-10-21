@@ -1,9 +1,5 @@
 ## Preparation  
-This article will be more valuable if you are familiar with the following concepts:   
-* Python programming language  
-* Napari software  
-  
-It is the third in a series of articles on testing taken from the ([January 2022 testing workshop video:](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view) starting at minute: 15:42). The other articles are:  
+This article will be more valuable if you are familiar with the Python programming language and the Napari software. It is the third in a series of articles on testing taken from the [January 2022 testing workshop video:](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view) starting at minute 15:42. This article should stand on its own and is a summary of the information in the video. The other articles are:  
 * Article 1: [Python’s assert keyword](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Assert-keyword)  
 * Article 2: [Pytest testing framework](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Pytest-testing-framework)  
 * Article 3: This article  
@@ -45,6 +41,7 @@ There are no specific requirements for the contents of the array in this case. W
 temp_dir is another fixture. It provides a full working directory. .mkdir and other commands can be used inside temp_dir.
 
 Using `napari_get_reader` with this path, we assert that the reader is callable. A function should be returned. If it isn’t, we could put an error message here.  
+
     # tmp_path is a pytest fixture  
     def test_get_reader_returns_callable(tmp_path):  
         """Calling get_reader on numpy file returns callable"""  
@@ -63,6 +60,7 @@ Running the command  `pytest .` in the root directory of the plugin, we discover
 (screenshot here)
   
 If the file did not end in `.npy` the test would fail because what was returned wasn't callable. This code has been modified to produce an error:  
+    
     # tmp_path is a pytest fixture  
     def test_get_reader_returns_callable(tmp_path):  
         """Calling get_reader on numpy file returns callable"""  
@@ -92,6 +90,7 @@ We will have access to what `write_func` returns once it’s been called inside 
 The benefit of creating this fixture is that whenever we want to write our own test data we don't have to copy three lines of code, we can write just one long line of code. This is useful in testing data with different structures like integers or a specific layer type. Those arguments could be passed to further customize your fixture.  
   
 We still want to make sure we get a reader when we call `napari_get_reader` with the file. We call that reader function with the file we created to see if it returns what we expect. Remember the [reader spec](https://napari.org/stable/plugins/contributions.html#contributions-readers), it should actually return a layer data list. Here is the full test, with the fixture:  
+    
     @pytest.fixture  
     def write_im_to_file(tmp_path):  
  
