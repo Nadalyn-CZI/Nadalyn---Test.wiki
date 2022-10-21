@@ -19,11 +19,15 @@ This article covers:
 ## Resources  
 The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).  
   
-** Introduction  
-In this article, we discuss a plugin called plugin-tests, generated using the cookiecutter, which has a reader and a widget. The reader is the cookiecutter numpy file reader, `napari_get_reader`. It checks whether a path ends in `.npy`. If it doesn't, it returns “`None`,” and if it does, it returns the `reader_function`, which loads the data. 
+## Introduction  
+In this article, we discuss a plugin called `plugin_tests`, generated using the cookiecutter, which has a reader and a widget. The reader is the cookiecutter numpy file reader, `napari_get_reader`. It checks whether a path ends in `.npy`. If it doesn't, it returns “`None`,” and if it does, it returns the `reader_function`, which loads the data. 
+  
+(screenshot here)  
   
 ## Reader
-The napari_get_reader function is the first thing to test. In the top-level directory under `src`, we have the `plugin_tests` module. Inside `plugin_tests` is the `_tests` directory. This is a typical structure when writing tests. There is also a `test_reader.py` file, which is empty. We will populate it with tests.  
+The `napari_get_reader` function is the first thing to test. In the top-level directory under `src`, we have the `plugin_tests` module. Inside `plugin_tests` is the `_tests` directory. This is a typical structure when writing tests. There is also a `test_reader.py` file, which is empty. We will populate it with tests.  
+
+(screenshot here)
   
 Test as much as possible and focus on writing small tests that look at one indivisible unit. We focus on testing the `napari_get_reader` function. Sometimes it returns `None`; sometimes it returns the `reader_function`. We want to ensure that if we pass in a path that ends with `.npy`, it gives us back a function we can call.  
   
@@ -40,22 +44,23 @@ There are no specific requirements for the contents of the array in this case. W
   
 temp_dir is another fixture. It provides a full working directory. .mkdir and other commands can be used inside temp_dir.
 
-Using napari_get_reader with this path, we assert that the reader is callable. A function should be returned. If it isn’t, we could put an error message here.  
-
+Using `napari_get_reader` with this path, we assert that the reader is callable. A function should be returned. If it isn’t, we could put an error message here.  
     # tmp_path is a pytest fixture  
     def test_get_reader_returns_callable(tmp_path):  
         """Calling get_reader on numpy file returns callable"""  
    
-    # write some fake data  
-    my_test_file = str(tmp_path / "myfile.npy")  
-    original_data = np.random.rand(20, 20)  
-    np.save(my_test_file, original_data)  
+        # write some fake data  
+        my_test_file = str(tmp_path / "myfile.npy")  
+        original_data = np.random.rand(20, 20)  
+        np.save(my_test_file, original_data)  
  
-    # try to read it back in  
-    reader = napari_get_reader(my_test_file)  
-    assert callable(reader)  
+        # try to read it back in  
+        reader = napari_get_reader(my_test_file)  
+        assert callable(reader)  
  
 Running the command  `pytest .` in the root directory of the plugin, we discover all the tests it recognizes as tests. It should recognize `test_reader.py` because it's a test file, prefixed with the word test. `test_reader.py` was found and passed the test. 
+
+(screenshot here)
   
 If the file did not end in `.npy` the test would fail because what was returned wasn't callable. This code has been modified to produce an error:  
     # tmp_path is a pytest fixture  
@@ -72,6 +77,8 @@ If the file did not end in `.npy` the test would fail because what was returned 
         assert callable(reader)  
 
 Once we run `pytest` we can see that it traced back that the callable of reader is false and it has filled in the fact that reader at the time of the assertion was `None`. This is useful in debugging. 
+
+(screenshot here)
 
 ## Custom fixtures and round-trip tests
 Next, we test to see if this function reads the data. This is a round-trip test. We will create a fixture to write the data to make things easier for ourselves. This fixture will be called `test_reader_round_trip`. (Line 25)  
@@ -114,7 +121,9 @@ We’re going to assert a list length greater than zero. There must be a layer i
   
 We will test that inside that list is what we expected. Remember, it's a list of layer data tuples. The first item of a tuple of the layer data tuple is the actual data. We’re going to test that explicitly.  
   
-Then we assert, using numpy’s asserting mechanism, `np.testing.assert_allclose`. We assert that they are all close, even though they should be exactly the same - this is standard practice when working with floating point precision. Numpy also has [other assertion options](https://numpy.org/doc/stable/reference/routines.testing.html) you may find useful. The layer data we read back with the reader function should be the same as the original data. If that's true, then we made the entire round trip. We save the file; we use the reader to read the file.  
+Then we assert, using `numpy`’s asserting mechanism, `np.testing.assert_allclose` that they are all close, even though they should be exactly the same. This is standard practice when working with floating point precision. Numpy also has [other assertion options](https://numpy.org/doc/stable/reference/routines.testing.html) you may find useful. The layer data we read back with the reader function should be the same as the original data. If that's true, then we made the entire round trip. We save the file; we use the reader to read the file.  
+
+(screenshot here)
     
 We run our tests again, and now two are collected, both passing.  
   
