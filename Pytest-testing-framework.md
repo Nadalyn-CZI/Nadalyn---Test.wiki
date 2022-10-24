@@ -1,17 +1,16 @@
 ## Preparation  
-This article will be more valuable if you are familiar with the Python programming language and the Napari software. It is the second in a series of articles on testing taken from the [January 2022 testing workshop video](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view). The information in this article starts at minute 9:21. This article is a summary of the information in the video and should stand on its own. The other articles are: 
-Article 1: [Python’s assert keyword](https://docs.google.com/document/d/1XrGyg3lJElXQIN_ZH5I0Dg144LxjRIWTzZwFu4kVI_g/edit)  
-Article 2: This article  
-Article 3: [Napari Plugins](https://docs.google.com/document/d/14lzgbaNt7fySFuq1pnqPE0sQs3XZpHNwEdL4H_na3t0/edit#heading=h.k10nvwu5lc0d)  
-Article 4: [Test Coverage](https://docs.google.com/document/d/17Grb0Mqjk7u-rh_sgSziYWQ5tFb7u5sd1NcC83kdBWs/edit#heading=h.tfsdead9ufyp)  
-Article 5: Testing widgets  
+This article will be more valuable if you are familiar with the Python programming language and Napari software. It is the second in a series of articles on testing taken from the [January 2022 testing workshop video](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view). The information in this article starts at minute 9:21. This article is a summary of the information in the video and should stand on its own. The other articles are:  
+* Article 1: [Python’s assert keyword](https://docs.google.com/document/d/1XrGyg3lJElXQIN_ZH5I0Dg144LxjRIWTzZwFu4kVI_g/edit)  
+* Article 2: This article  
+* Article 3: [Napari Plugins](https://docs.google.com/document/d/14lzgbaNt7fySFuq1pnqPE0sQs3XZpHNwEdL4H_na3t0/edit#heading=h.k10nvwu5lc0d)  
+* Article 4: [Test Coverage](https://docs.google.com/document/d/17Grb0Mqjk7u-rh_sgSziYWQ5tFb7u5sd1NcC83kdBWs/edit#heading=h.tfsdead9ufyp)  
+* Article 5: Testing widgets  
   
 #### This article covers:  
-[Testing framework features](https://docs.google.com/document/d/15dB8m-W1gJx0NOOa3BU62C6i-hsG7Fi52RXPiLs33C0/edit#heading=h.33oketsj8xhc)  
-[Parametrization](https://docs.google.com/document/d/15dB8m-W1gJx0NOOa3BU62C6i-hsG7Fi52RXPiLs33C0/edit#heading=h.1fjn2vaoilgq)  
+* [Testing framework features](https://docs.google.com/document/d/15dB8m-W1gJx0NOOa3BU62C6i-hsG7Fi52RXPiLs33C0/edit#heading=h.33oketsj8xhc)  
+* [Parametrization](https://docs.google.com/document/d/15dB8m-W1gJx0NOOa3BU62C6i-hsG7Fi52RXPiLs33C0/edit#heading=h.1fjn2vaoilgq)  
   
-We are using pytest as a testing framework. It provides convenience tools to assist with testing. For example, it can discover tests for you if you point it to a directory or a file.  It can be installed using 
-pip install pytest  
+We are using pytest as a testing framework. It provides convenience tools to assist with testing. For example, it can discover tests for you if you point it to a directory or a file.  It can be installed using `pip install pytest`  
 
 ## Features  
 Testing frameworks provide a whole host of useful features, including:  
@@ -20,7 +19,7 @@ Testing frameworks provide a whole host of useful features, including:
   
 Pytest goes through the target destination, such as a file or directory, finding any method or function prefaced with the word test. It runs all the methods and functions prefaced with the word test but _not_ the code under the main block. When pytest runs against example_test.py (refer to the [Assert keyword](https://docs.google.com/document/d/1XrGyg3lJElXQIN_ZH5I0Dg144LxjRIWTzZwFu4kVI_g/view) article), it finds several tests that all pass.  
 
-If they fail, pytest is very good at tracing back the reason they failed and showing their values throughout test execution. In more complicated examples, this traceback mechanism can be very helpful. In this example, the message is that we got a `Pass` but were expecting a `Fail`. See the lines below that show the `assert` keyword and the errors.  
+If the tests fail, pytest is very good at tracing back the reason they failed and showing their values throughout test execution. In more complicated examples, this traceback mechanism can be very helpful. In this example, the message is that we got a `Pass` but were expecting a `Fail`. See the lines below that show the `assert` keyword and the errors.  
 
     (napari-env) user@directory % pytest   
     
@@ -64,8 +63,8 @@ We've tested these functions with a single value. We need to be more thorough. P
  
     @pytest.mark.parametrize(‘mark’, [65, 80,50])
     def test_get_grade_pass(mark):
-        grade = get_grade_from_mark(mark):
-	assert grade == “Pass”, f”Expected {mark} to pass, but result was{grade}”
+        grade = get_grade_from_mark(mark):  
+        assert grade == “Pass”, f”Expected {mark} to pass, but result was{grade}”
  
     def test_get_grade_fail(mark):
         grade = get_grade_from_mark(mark):
@@ -76,24 +75,23 @@ We've tested these functions with a single value. We need to be more thorough. P
             test_get_grade_fail()
             print(“All passing.”)
 
-We run pytest which finds and runs test_get_grade_pass(mark). test_get_grade_pass(mark) fails because the code says mark > 50, so a mark of 50 still fails. The code should say > 50 for a mark to pass. 
-
+We run `pytest` which finds and runs `test_get_grade_pass(mark)`. `test_get_grade_pass(mark)` fails because the code says `mark > 50`, so a mark of 50 still fails. The code should say `>= 50` for a mark to pass.  
+   
+    example_func.py .FF  
+    ================================= FAILURES ===============================  
+    —------------------------ test_get_grade_pass[50] ------------------------  
+    mark = 50  
+    @pytest parametrize(‘mark’, [65, 80, 50])  
+    def test_get_grade_pass(mark):  
+        grade = get_grade_from_mark(mark)  
+    >   assert grade == “Pass”, f”Expected {mark} to pass, but result was {grade}”  
+    E   AssertionError: Expected 50 to pass but result was fail  
+    E   assert ‘Fail’ == ‘Pass’  
+    E     - Pass  
+    E     + Fail  
  
-example_func.py .FF
-================================= FAILURES ===============================
-—------------------------ test_get_grade_pass[50] ------------------------
-mark = 50
-@pytest parametrize(‘mark’, [65, 80, 50])
-def test_get_grade_pass(mark):
-    grade = get_grade_from_mark(mark)
->   assert grade == “Pass”, f”Expected {mark} to pass, but result was {grade}”
-E   AssertionError: Expected 50 to pass but result was fail
-E   assert ‘Fail’ == ‘Pass’
-E     - Pass
-E     + Fail
- 
-example_func_py:12: AssertionError
-======================== short test summary info =========================
-FAILED example_func_py::test_get_grade_pass[50] - AssertionError: Expected 50 to pass, but result was Fail 
-
-Another valuable feature of pytest is the pytest-cov option discussed in the [Coverage](https://docs.google.com/document/d/17Grb0Mqjk7u-rh_sgSziYWQ5tFb7u5sd1NcC83kdBWs/edit#heading=h.tfsdead9ufyp) article.
+    example_func_py:12: AssertionError  
+    ======================== short test summary info =========================  
+    FAILED example_func_py::test_get_grade_pass[50] - AssertionError: Expected 50 to pass, but result was Fail   
+    
+Another valuable feature of `pytest` is the `pytest-cov` option discussed in the [Test coverage](https://docs.google.com/document/d/17Grb0Mqjk7u-rh_sgSziYWQ5tFb7u5sd1NcC83kdBWs/edit#heading=h.tfsdead9ufyp) article.  
