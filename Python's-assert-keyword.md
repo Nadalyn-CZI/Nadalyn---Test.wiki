@@ -8,6 +8,9 @@ Article 5: Testing widgets
 This article covers:  
 [Test for Pass](#Test-for-Pass)  
 [Test for Fail](#Test-for-Fail)  
+
+Resources
+The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).
   
 The key to testing in Python is the [assert](https://docs.google.com/presentation/d/1RFja0o6cZ8lAalAve8heuJ-Lrb4nOSUnfdpOSEhqqNo/edit#slide=id.g107356847e4_0_22) keyword. We *assert* a Boolean expression is true and create an error message that appears when that expression is false. 
     
