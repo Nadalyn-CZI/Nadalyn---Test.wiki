@@ -93,4 +93,4 @@ We run `pytest` which finds and runs `test_get_grade_pass(mark)`. `test_get_grad
     ======================== short test summary info =========================  
     FAILED example_func_py::test_get_grade_pass[50] - AssertionError: Expected 50 to pass, but result was Fail   
     
-Another valuable feature of `pytest` is the `pytest-cov` option discussed in the [Test coverage](https://docs.google.com/document/d/17Grb0Mqjk7u-rh_sgSziYWQ5tFb7u5sd1NcC83kdBWs/edit#heading=h.tfsdead9ufyp) article.  
+Another valuable feature of `pytest` is the `pytest-cov` option discussed in the [Test coverage](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Test-Coverage) article.  
