@@ -4,7 +4,10 @@ Article 2: [Pytest testing framework](https://github.com/Nadalyn-CZI/Nadalyn---T
 Article 3: [Napari Plugins](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Napari-Plugins)  
 Article 4: This article  
 Article 5: Testing widgets  
-  
+
+#### Resources  
+The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).    
+
 ## Coverage  
 How do we know when we have tested everything? 
 
