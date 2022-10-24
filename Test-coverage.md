@@ -6,7 +6,7 @@ Article 4: This article
 Article 5: Testing widgets  
 
 This article covers:  
-Test coverage [#test-coverage]  
+(Test coverage)[#test-coverage]  
  
 #### Resources  
 The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).    
