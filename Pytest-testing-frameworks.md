@@ -9,7 +9,7 @@ This article will be more valuable if you are familiar with the Python programmi
 * [Testing framework features](#Testing-framework-features)  
 * [Parametrization](#Parametrization)  
 
-### Resources  
+#### Resources  
 The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).
   
 ### Introduction  
