@@ -8,9 +8,9 @@ This article will be more valuable if you are familiar with the Python programmi
 
 This article covers:   
 * [Readers](#Reader)  
-* [Built-in fixtures](https://docs.google.com/document/d/14lzgbaNt7fySFuq1pnqPE0sQs3XZpHNwEdL4H_na3t0/edit#heading=h.3unmqwy8itsq)  
-* [Custom fixtures and round-trip tests](https://docs.google.com/document/d/14lzgbaNt7fySFuq1pnqPE0sQs3XZpHNwEdL4H_na3t0/edit#heading=h.d5abw3igg6cr)  
-* [Enclosed testing](https://docs.google.com/document/d/14lzgbaNt7fySFuq1pnqPE0sQs3XZpHNwEdL4H_na3t0/edit#heading=h.z4pl1ppyhcsp)  
+* [Built-in fixtures](#Built-in-fixtures)  
+* [Custom fixtures and round-trip tests](#Custom-fixtures-and-round-trip-tests)  
+* [Enclosed testing](#Enclosed-testing)  
   
 ## Resources  
 The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).  
