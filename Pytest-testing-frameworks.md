@@ -9,7 +9,7 @@ This article will be more valuable if you are familiar with the Python programmi
 * [Testing framework features](#Testing-framework-features)  
 * [Parametrization](#Parametrization)  
 
-Resources
+## Resources  
 The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).
   
 We are using pytest as a testing framework. It provides convenience tools to assist with testing. For example, it can discover tests for you if you point it to a directory or a file.  It can be installed using `pip install pytest`  
