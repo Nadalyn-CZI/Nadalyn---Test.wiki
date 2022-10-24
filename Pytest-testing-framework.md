@@ -12,7 +12,7 @@ This article will be more valuable if you are familiar with the Python programmi
   
 We are using pytest as a testing framework. It provides convenience tools to assist with testing. For example, it can discover tests for you if you point it to a directory or a file.  It can be installed using `pip install pytest`  
 
-## Features  
+## Testing framework features  
 Testing frameworks provide a whole host of useful features, including:  
 * Test discovery - directories can be crawled (searched) to find things that look like tests and run them
 * Housekeeping and ease of use - convenient methods for writing tests and cleaning up after running the tests  
