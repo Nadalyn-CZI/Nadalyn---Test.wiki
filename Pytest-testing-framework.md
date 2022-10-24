@@ -8,7 +8,7 @@ This article will be more valuable if you are familiar with the Python programmi
   
 #### This article covers:  
 * [Testing framework features](#Testing-framework-features)  
-* [Parametrization](https://docs.google.com/document/d/15dB8m-W1gJx0NOOa3BU62C6i-hsG7Fi52RXPiLs33C0/edit#heading=h.1fjn2vaoilgq)  
+* [Parametrization](#Parametrization)  
   
 We are using pytest as a testing framework. It provides convenience tools to assist with testing. For example, it can discover tests for you if you point it to a directory or a file.  It can be installed using `pip install pytest`  
 
