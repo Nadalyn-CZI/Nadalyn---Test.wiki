@@ -1,18 +1,11 @@
-This article will be more valuable if you are familiar with the Python programming language and Napari software. It is the fourth in a series of articles on testing taken from the [January 2022 testing workshop video](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view). The information in this article starts at minute 28:26. This article is a summary of the information in the video and should stand on its own. The other articles are:([January 2022 testing workshop video:](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view) go to minute 28:26)  
-
-## Preparation 
-This is the fourth article in a series of articles on testing.  
-Article 1: [Python’s assert keyword](https://docs.google.com/document/d/1XrGyg3lJElXQIN_ZH5I0Dg144LxjRIWTzZwFu4kVI_g/edit)  
-Article 2: [Pytest testing framework](https://docs.google.com/document/d/15dB8m-W1gJx0NOOa3BU62C6i-hsG7Fi52RXPiLs33C0/edit#)  
-Article 3: [Napari Plugins](https://docs.google.com/document/d/17Grb0Mqjk7u-rh_sgSziYWQ5tFb7u5sd1NcC83kdBWs/edit#heading=h.k10nvwu5lc0d)  
+This article will be more valuable if you are familiar with the Python programming language and Napari software. It is the fourth in a series of articles on testing taken from the [January 2022 testing workshop video](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view). The information in this article starts at minute 28:26. This article is a summary of the information in the video and should stand on its own. The other articles are:  
+Article 1: [Python’s assert keyword](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Python's-assert-keyword)  
+Article 2: [Pytest testing framework](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Pytest-testing-framework)  
+Article 3: [Napari Plugins](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Napari-Plugins)  
 Article 4: This article  
 Article 5: Testing widgets  
- 
-This article will be more valuable if you are familiar with the following concepts: 
-Python programming language
-Napari software
-
-## Coverage
+  
+## Coverage  
 How do we know when we have tested everything? 
 
 This is where coverage comes in. `pytest-cov` can find out what the coverage of our tests is. Install using 
