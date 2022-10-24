@@ -73,4 +73,4 @@ Note that when the assertion fails, traceback occurs.
 
 This example is a simple way to demonstrate the use of the assert keyword, but it’s not particularly useful for testing a larger codebase. This test function has to be called explicitly to test different marks. There’s not much detail when the code is running. We just get `“All passing.”` and there’s no information about other tests when one of the tests fails.  
   
-Making testing more convenient is where [testing frameworks](https://docs.google.com/document/d/15dB8m-W1gJx0NOOa3BU62C6i-hsG7Fi52RXPiLs33C0/view) come in.  
+Making testing more convenient is where [Pytest testing frameworks](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Pytest-testing-frameworks) come in.  
