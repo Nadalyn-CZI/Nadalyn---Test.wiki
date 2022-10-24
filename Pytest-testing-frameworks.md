@@ -1,8 +1,8 @@
 This article will be more valuable if you are familiar with the Python programming language and Napari software. It is the second in a series of articles on testing taken from the [January 2022 testing workshop video](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view). The information in this article starts at minute 9:21. This article is a summary of the information in the video and should stand on its own. The other articles are:  
-* Article 1: [Python’s assert keyword](https://docs.google.com/document/d/1XrGyg3lJElXQIN_ZH5I0Dg144LxjRIWTzZwFu4kVI_g/edit)  
+* Article 1: [Python’s assert keyword](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Python's-assert-keyword)  
 * Article 2: This article  
-* Article 3: [Napari Plugins](https://docs.google.com/document/d/14lzgbaNt7fySFuq1pnqPE0sQs3XZpHNwEdL4H_na3t0/edit#heading=h.k10nvwu5lc0d)  
-* Article 4: [Test Coverage](https://docs.google.com/document/d/17Grb0Mqjk7u-rh_sgSziYWQ5tFb7u5sd1NcC83kdBWs/edit#heading=h.tfsdead9ufyp)  
+* Article 3: [Napari Plugins](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Napari-Plugins)  
+* Article 4: [Test Coverage](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Test-coverage)  
 * Article 5: Testing widgets  
   
 #### This article covers:  
@@ -16,9 +16,9 @@ Testing frameworks provide a whole host of useful features, including:
 * Test discovery - directories can be crawled (searched) to find things that look like tests and run them
 * Housekeeping and ease of use - convenient methods for writing tests and cleaning up after running the tests  
   
-Pytest goes through the target destination, such as a file or directory, finding any method or function prefaced with the word test. It runs all the methods and functions prefaced with the word test but _not_ the code under the main block. When pytest runs against example_test.py (refer to the [Assert keyword](https://docs.google.com/document/d/1XrGyg3lJElXQIN_ZH5I0Dg144LxjRIWTzZwFu4kVI_g/view) article), it finds several tests that all pass.  
+Pytest goes through the target destination, such as a file or directory, finding any method or function prefaced with the word test. It runs all the methods and functions prefaced with the word test but _not_ the code under the main block. When pytest runs against example_test.py (refer to the [Assert keyword](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Python's-assert-keyword) article), it finds several tests that all pass.  
 
-If the tests fail, pytest is very good at tracing back the reason they failed and showing their values throughout test execution. In more complicated examples, this traceback mechanism can be very helpful. In this example, the message is that we got a `Pass` but were expecting a `Fail`. See the lines below that show the `assert` keyword and the errors.  
+If the tests fail, `pytest` is very good at tracing back the reason they failed and showing their values throughout test execution. In more complicated examples, this traceback mechanism can be very helpful. In this example, the message is that we got a `Pass` but were expecting a `Fail`. See the lines below that show the `assert` keyword and the errors.  
 
     (napari-env) user@directory % pytest   
     
