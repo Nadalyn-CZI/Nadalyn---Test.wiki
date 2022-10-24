@@ -7,7 +7,7 @@ Article 5: Testing widgets
 
 This article covers:  
 [Test coverage](#test-coverage)  
-[pytest --cov](pytest---cov)    
+[pytest --cov](#pytest---cov)    
  
 #### Resources  
 The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).    
