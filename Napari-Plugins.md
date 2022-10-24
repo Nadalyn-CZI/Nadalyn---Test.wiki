@@ -7,7 +7,7 @@ This article will be more valuable if you are familiar with the Python programmi
 * Article 5: Testing widgets  
 
 This article covers:   
-* [Readers](https://docs.google.com/document/d/14lzgbaNt7fySFuq1pnqPE0sQs3XZpHNwEdL4H_na3t0/edit#heading=h.hkhaon24upvq)  
+* [Readers](#Reader)  
 * [Built-in fixtures](https://docs.google.com/document/d/14lzgbaNt7fySFuq1pnqPE0sQs3XZpHNwEdL4H_na3t0/edit#heading=h.3unmqwy8itsq)  
 * [Custom fixtures and round-trip tests](https://docs.google.com/document/d/14lzgbaNt7fySFuq1pnqPE0sQs3XZpHNwEdL4H_na3t0/edit#heading=h.d5abw3igg6cr)  
 * [Enclosed testing](https://docs.google.com/document/d/14lzgbaNt7fySFuq1pnqPE0sQs3XZpHNwEdL4H_na3t0/edit#heading=h.z4pl1ppyhcsp)  
