@@ -6,8 +6,8 @@ Article 4: This article
 Article 5: Testing widgets  
 
 This article covers:  
-[Test coverage](#test-coverage)  
-[pytest --cov](#pytest---cov)    
+* [Test coverage](#test-coverage)  
+* [pytest --cov](#pytest---cov)    
  
 #### Resources  
 The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).    
@@ -17,7 +17,6 @@ How do we know when we have tested everything?
 
 This is where coverage comes in. `pytest-cov` can find out what the coverage of our tests is. Install using 
 `pip install pytest-cov`. This feature provides coverage data for pytest. Coverage is the lines of code that were executed when the tests were run. If there are lines of code that didn’t run at all, they represent a code path we didn’t test, which could hold potential bugs. Coverage gives you an idea of other tests that are needed. 
-
 
 ## pytest --cov  
 
