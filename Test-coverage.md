@@ -5,14 +5,14 @@ Article 3: [Napari Plugins](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/N
 Article 4: This article  
 Article 5: Testing widgets  
 
-This article covers:  
-* [Test coverage](#test-coverage)  
+This article covers:   
+* [Coverage](#Coverage)
 * [pytest --cov](#pytest---cov)    
  
 #### Resources  
 The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).    
 
-## Introduction  
+## Coverage  
 How do we know when we have tested everything? 
 
 This is where coverage comes in. `pytest-cov` can find out what the coverage of our tests is. Install using 
