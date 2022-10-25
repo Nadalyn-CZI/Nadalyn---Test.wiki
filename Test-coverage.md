@@ -12,7 +12,7 @@ This article covers:
 #### Resources  
 The example plugin and all the tests discussed in this article are available in [this GitHub repository](https://github.com/DragaDoncila/plugin-tests).    
 
-## Test coverage  
+## Introduction  
 How do we know when we have tested everything? 
 
 This is where coverage comes in. `pytest-cov` can find out what the coverage of our tests is. Install using 
