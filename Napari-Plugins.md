@@ -122,10 +122,23 @@ We will test that inside that list is what we expected. Remember, it's a list of
   
 Then we assert, using `numpy`’s asserting mechanism, `np.testing.assert_allclose` that they are all close, even though they should be exactly the same. This is standard practice when working with floating point precision. Numpy also has [other assertion options](https://numpy.org/doc/stable/reference/routines.testing.html) you may find useful. The layer data we read back with the reader function should be the same as the original data. If that's true, then we made the entire round trip. We save the file; we use the reader to read the file.  
 
-(screenshot here)
+    def test_reader_round_trip(write_im_to_file):  
+        my_test_file, original_data = write_im_to_file("myfile.npy")  
+     
+        reader = napari_get_reader(my_test_file)  
+        assert callable(reader)  
+     
+        layer_data_list = reader(my_test_file)  
+        assert isinstance(layer_data_list, List) and len(layer_data_list) > 0  
+     
+        layer_data_tuple = layer_data_list[0]  
+        layer_data = layer_data_tuple[0]  
+        np.testing.assert_allclose(layer_data, original_data)  
     
 We run our tests again, and now two are collected, both passing.  
   
+(screenshot)
+
 ## Enclosed testing  
 We did not need a viewer or napari to test this. It's important that we didn't need those because napari and the napari viewer are out of our control. What we can control is the code the _we_ wrote. We wrote that data by simply mocking up some data and getting a temporary path to it. We could thoroughly test our functions in an enclosed way without relying on other people's code or mocking up many complicated objects.  
   
