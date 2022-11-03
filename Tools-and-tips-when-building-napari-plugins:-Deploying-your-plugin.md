@@ -27,7 +27,7 @@ availability.
 
 Example: see if a given package ships a "wheel" https://pypi.org/project/napari/#files 
 
-PyPI
+### PyPI
 
 build (package builder): https://pypa-build.readthedocs.io/en/latest/ 
 twine (PyPI Client): https://twine.readthedocs.io/en/latest/ 
