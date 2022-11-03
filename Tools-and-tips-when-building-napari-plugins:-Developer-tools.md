@@ -21,12 +21,12 @@ Article 6: Survey
             + Along with high test coverage, this is probably the best time-saver and project robustness tool I use.
 
 * Formatting tools auto-modify your code:  
-    - black (https://github.com/psf/black)  
-        + Force code to follow specific style, indentations, etc...  
-    - autoflake (https://github.com/myint/autoflake)  
-        + Auto-fix some flake8 failures  
-    - isort (https://github.com/PyCQA/isort)  
-        + Auto-sort and format your imports   
+    - black Forces code to follow specific style, indentations, etc...  
+      [https://github.com/psf/black](https://github.com/psf/black)  
+    - autoflake: auto-fixes some flake8 failures  
+      [https://github.com/myint/autoflake]((https://github.com/myint/autoflake))
+    - isort: Auto-sorts and formats your imports   
+      [https://github.com/PyCQA/isort](https://github.com/PyCQA/isort)  
     - setup-cfg-fmt (https://github.com/asottile/setup-cfg-fmt)  
         + Sorts and enforces conventions in your setup.cfg  
   
