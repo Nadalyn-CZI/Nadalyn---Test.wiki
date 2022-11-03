@@ -29,61 +29,59 @@ Example: see if a given package ships a "wheel" https://pypi.org/project/napari/
 
 ### PyPI
 
-build (package builder): https://pypa-build.readthedocs.io/en/latest/ 
-twine (PyPI Client): https://twine.readthedocs.io/en/latest/ 
-            # twine is a PyPI Client
-            # build is a PEP 517 package builder
-            $ pip install twine build
+**build** (package builder): https://pypa-build.readthedocs.io/en/latest/  
+**twine** (PyPI Client): https://twine.readthedocs.io/en/latest/  
+            # twine is a PyPI Client  
+            # build is a PEP 517 package builder  
+            $ pip install twine build  
             
-            # create a wheel and an sdist
-            $ python -m build
+            # create a wheel and an sdist  
+            $ python -m build  
 
-            # (Optional) upload to test PyPI
-            $ twine upload -r testpypi dist/*
+            # (Optional) upload to test PyPI  
+            $ twine upload -r testpypi dist/*  
 
-            # Upload to PyPI
-            $ twine upload dist/*
+            # Upload to PyPI  
+            $ twine upload dist/*  
 
-Note: python -m build is the modern alternative to setuptools python setup.py sdist bdist_wheel (It will call setuptools behind the scenes)
+Note: `python -m build` is the modern alternative to setuptools `python setup.py sdist bdist_wheel`. (It calls setuptools behind the scenes.)
 
-Automatically via GitHub actions
+### Automatically via GitHub actions
 
-This requires either
-Running twine manually (e.g: your-repo/.github/workflows/deploy.yaml)
-jobs:
-    deploy: 
-        name: Deploy
-        runs on: ubuntu-latest
-        if: “success() && startsWith(github.ref, ‘refs/tags/’)”
-        steps: 
- uses: actions/checkout@v2
+This requires either:
+Running twine manually (e.g: `your-repo/.github/workflows/deploy.yaml`)  
+    jobs:  
+        deploy:  
+            name: Deploy  
+            runs on: ubuntu-latest  
+            if: “success() && startsWith(github.ref, ‘refs/tags/’)”  
+            steps:  
+         -     uses: actions/checkout@v2  
+    
+         -     name: Set up Python  
+               uses: actions/setup-python@v2  
+         -     with:   
+               python-version “3.x”  
+    
+         -     name: install  
+               run:  
+                   pip install -U pip  
+                   pip install -U build twine
+                   python -m build
 
- name: Set up Python
-     uses: actions/setup-python@v2
- with: 
-     python-version “3.x”
-
-name: install
-run:  
-    pip install -U pip  
-    pip install -U build twine
-    python -m build
-
-name: Build and publish
-            run:  twine upload dist/*
-            env: 
-                TWINE_USERNAME: __token__
-                TWINE_PASSWORD: ${{ secrets.TWINE_API_KEY }}
+        -     name: Build and publish
+              run:  twine upload dist/*
+              env: 
+                 TWINE_USERNAME: __token__
+                 TWINE_PASSWORD: ${{ secrets.TWINE_API_KEY }}
 
 
-
-Using a pre-made GitHub action:
-https://github.com/pypa/gh-action-pypi-publish 
+### Using a pre-made GitHub action: [https://github.com/pypa/gh-action-pypi-publish](https://github.com/pypa/gh-action-pypi-publish)
 
 NOTE: you should gate this action on some criterion, like a git tag
-https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_Idif 
+[https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_Idif](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_Idif )
 
-Anaconda cloud via conda-forge
+## Anaconda cloud via conda-forge
 https://conda-forge.org/docs/maintainer/adding_pkgs.html 
 
 1. Fork https://github.com/conda-forge/staged-recipes  
@@ -94,6 +92,6 @@ https://conda-forge.org/docs/maintainer/adding_pkgs.html
 
 Once your recipe is approved and merged, the rest happens automagically, and your package will appear on the anaconda cloud.  
 
-This is far easier if you already have an sdist published to PyPI.
+This is far easier if you already have a sdist published to PyPI.
 
 
