@@ -1,10 +1,10 @@
-These articles are taken from the recording of the January 2022 Testing workshop.
-Article 1: Virtual environments 
-Article 2: This article
-Article 3: Version management
-Article 4: Developer tools
-Article 5: Best practices
-Article 6: Survey
+These articles are taken from the recording of the January 2022 Testing workshop.  
+Article 1: Virtual environments   
+Article 2: This article  
+Article 3: Version management  
+Article 4: Developer tools  
+Article 5: Best practices  
+Article 6: Survey  
 
 # Deploying your plugin
 ## PyPI and/or Anaconda?
