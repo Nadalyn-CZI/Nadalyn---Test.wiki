@@ -32,8 +32,7 @@ In increasing order of work, but decreasing order of _magic_...
      
          `$ bump2version -$current-version 0.5.1 minor`  
 
-* Manually... (not recommended, you will eventually make mistakes and have mismatched version/metadata somewhere)
-
+* Manually - not recommended, you will eventually make mistakes and have mismatched version/metadata somewhere.
 
 The "best" versioning and deployment workflow is the one you actually use!
 
