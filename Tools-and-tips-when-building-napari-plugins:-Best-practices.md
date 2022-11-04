@@ -1,11 +1,11 @@
-These articles correspond to the recording of the [January 2022 Testing workshop](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view).
-
-Article 1: Virtual environments 
-Article 2: Deploying your plugin
-Article 3: Version management
-Article 4: Developer tools
-Article 5: This article
-Article 6: Survey
+These articles correspond to the recording of the [January 2022 Testing workshop](https://drive.google.com/file/d/1DaMrRz-rLRQ6-_y0J8O3GRpVPCn0rgYs/view).  
+  
+Article 1: Virtual environments   
+Article 2: Deploying your plugin  
+Article 3: Version management  
+Article 4: Developer tools  
+Article 5: This article  
+Article 6: Survey  
 
 # More than just best practices
 [https://napari.org/plugins/stable/best_practices.html](https://napari.org/plugins/stable/best_practices.html) 
