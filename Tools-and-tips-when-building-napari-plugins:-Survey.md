@@ -16,13 +16,13 @@ Answer:
 * Tests should not pass/fail together.  
 * Use fixtures to provide a test with inputs, even if you have to make them up.  
   https://docs.pytest.org/en/6.2.x/fixture.html 
-* Use mock-ups to assert that specific calls are made, without necessarily caring about what happens after that call is made.  
+* Use mocks (mock-ups) to assert that specific calls are made, without necessarily caring about what happens after that call is made.  
   https://docs.python.org/3/library/unittest.mock.html 
 
 This is definitely an art form. It takes time. Be patient :)
 
 ## Testing widgets
-Question: How to test widgets, the napari viewer, and graphical user interfaces? How to test Qt in general.
+Question: How do you test widgets, the napari viewer, and graphical user interfaces? How do you test Qt in general?
 
 Answer:
 * Try not to!
@@ -46,7 +46,7 @@ Granted, this is a work in progress.
     Viewer.layers.events.changed  
     Viewer.layers.events.reordered  
 
-### Editing a point or shape layer:  
+Editing a point or shape layer:  
 ...complicated, because it may be a pure numpy object…  
 
 ### Github tests failing  
