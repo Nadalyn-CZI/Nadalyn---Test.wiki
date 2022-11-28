@@ -4,6 +4,7 @@ Article 2: [Pytest testing framework](https://github.com/Nadalyn-CZI/Nadalyn---T
 Article 3: [Napari Plugins](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Napari-Plugins)  
 Article 4: [Test Coverage](https://github.com/Nadalyn-CZI/Nadalyn---Test/wiki/Test-Coverage)  
 Article 5: Testing widgets  
+Article 6: Testing resources
   
 This article covers:  
 [Test for Pass](#Test-for-Pass)  
